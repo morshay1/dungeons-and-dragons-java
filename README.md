@@ -38,46 +38,19 @@ The player can move around the board, attack enemies, and use unique special abi
 - Each player class has a unique special ability.
 - The game ends when the player dies or completes all dungeon levels.
 
-
 ## Project Structure
 
 ![UML Diagram](assets/docs/d&d-drawio.png)
 
-
 ## Getting Started
 
-### Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/morshay1/dungeons-and-dragons.git
 ```
 
-### Open the project
-
-Open the project in:
-
-- IntelliJ IDEA
-- VS Code
-- Eclipse
-- or any Java IDE
-
-### Run the game
-
-Run the `Main` class.
-
-
-## Learning Goals
-
-This project was created to practice and demonstrate:
-
-- Java programming
-- Object-Oriented Programming
-- Design Patterns (Visitor Pattern, Observer Pattern)
-- Software architecture and design
-- Java Swing GUI development
-- Clean code practices
-- Large multi-class project organization
-
+Open the project in your preferred Java IDE and run the `Main` class.
 
 ## Future Improvements
 
@@ -87,7 +60,6 @@ Possible future extensions for the project:
 - Network/server-based gameplay
 - Save/load game functionality
 - Concurrency and multithreading optimizations for game systems
-
 
 ## Contribution
 
