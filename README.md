@@ -2,8 +2,6 @@
 
 ![Game Screenshot](assets/docs/game-screenshot.png)
 
----
-
 ## Introduction
 
 My version of Dungeons and Dragons is a single-player multi-level dungeon crawler game developed in Java.
@@ -11,8 +9,6 @@ My version of Dungeons and Dragons is a single-player multi-level dungeon crawle
 The project was built as part of an Object-Oriented Programming course at Ben-Gurion University and focuses on applying core software engineering principles such as inheritance, polymorphism, abstraction, encapsulation, design patterns such as the Observer and Visitor patterns, and clean class design.
 
 The project also includes a graphical user interface (GUI) built using Java Swing.
-
----
 
 ## Gameplay
 
@@ -42,13 +38,11 @@ The player can move around the board, attack enemies, and use unique special abi
 - Each player class has a unique special ability.
 - The game ends when the player dies or completes all dungeon levels.
 
----
 
 ## Project Structure
 
 ![UML Diagram](assets/docs/d&d-drawio.png)
 
----
 
 ## Getting Started
 
@@ -71,7 +65,6 @@ Open the project in:
 
 Run the `Main` class.
 
----
 
 ## Learning Goals
 
@@ -85,7 +78,6 @@ This project was created to practice and demonstrate:
 - Clean code practices
 - Large multi-class project organization
 
----
 
 ## Future Improvements
 
@@ -96,7 +88,6 @@ Possible future extensions for the project:
 - Save/load game functionality
 - Concurrency and multithreading optimizations for game systems
 
----
 
 ## Contribution
 
