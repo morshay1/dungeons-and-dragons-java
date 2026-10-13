@@ -9,7 +9,6 @@ import java.io.IOException;
 import players.Player;
 import enemies.Enemy;
 import tiles.Position;
-import main.ui.GameWindow;
 
 public class GameController {
     private CLI cli;
@@ -18,8 +17,6 @@ public class GameController {
     private int levelsAmount;
     private Player player;
     private Board board;
-    private GameWindow window;
-    private boolean waitingForNextLevel = false;
 
     public GameController(String levelsPath) {
         this.cli = new CLI();
@@ -38,12 +35,7 @@ public class GameController {
         while (!player.isDead() && currentLevel <= levelsAmount) {
             try {
                 List<String> stringBoard = loadBoard(levelsPath, currentLevel);
-                board = new Board(
-                        stringBoard,
-                        player,
-                        cli.message,
-                        (attacker, defender) -> window.showFightClouds(
-                                List.of(attacker.getPosition(), defender.getPosition())));
+                board = new Board(stringBoard, player, cli.message);
             } catch (IOException e) {
                 cli.display("Failed to process level " + currentLevel + ".");
                 return;
@@ -152,120 +144,6 @@ public class GameController {
                     cli.display("Invalid input. Try again.");
                 }
             }
-        }
-    }
-
-    public void guiPlayerAction(String action) {
-        if (player.isDead() || waitingForNextLevel) {
-            return;
-        }
-
-        switch (action) {
-            case "w" -> board.movePlayer(-1, 0);
-            case "s" -> board.movePlayer(1, 0);
-            case "a" -> board.movePlayer(0, -1);
-            case "d" -> board.movePlayer(0, 1);
-            case "e" -> player.castAbility(board.getEnemies());
-            default -> {
-                return;
-            }
-        }
-
-        player.onGameTick();
-
-        for (Enemy enemy : board.getEnemies()) {
-            if (!enemy.isDead()) {
-                Position newPosition = enemy.onGameTick(player);
-                board.moveEnemy(enemy, newPosition);
-            }
-        }
-
-        board.removeDeadEnemies();
-        window.refresh(board);
-
-        if (player.isDead()) {
-
-            waitingForNextLevel = true;
-
-            new javax.swing.Timer(2000, e -> {
-                ((javax.swing.Timer)e.getSource()).stop();
-                window.showCenterMessage("YOU DIED");
-            }).start();
-
-            return;
-        }
-
-        if (board.getEnemies().isEmpty()) {
-
-            waitingForNextLevel = true;
-
-            int completedLevel = currentLevel;
-            currentLevel++;
-
-            new javax.swing.Timer(2000, e -> {
-                ((javax.swing.Timer)e.getSource()).stop();
-
-                window.showCenterMessage(
-                    "LEVEL " + completedLevel + " COMPLETE!"
-                );
-
-                new javax.swing.Timer(2000, e2 -> {
-                    ((javax.swing.Timer)e2.getSource()).stop();
-
-                    waitingForNextLevel = false;
-                    loadNextGuiLevel();
-                }).start();
-
-            }).start();
-
-            return;
-        }
-        
-        window.setStatusMessage("");
-    }
-
-    public void startWithPlayer(Player selectedPlayer, GameWindow window) {
-        this.window = window;
-        this.player = selectedPlayer;
-
-        try {
-            List<String> stringBoard = loadBoard(levelsPath, currentLevel);
-            this.board = new Board(
-                    stringBoard,
-                    player,
-                    cli.message,
-                    (attacker, defender) -> window.showFightClouds(
-                            List.of(attacker.getPosition(), defender.getPosition())));
-            window.showGame(board);
-        } catch (IOException e) {
-            window.showMessage("Failed to process level " + currentLevel + ".");
-        }
-    }
-
-    private void loadNextGuiLevel() {
-        if (currentLevel > levelsAmount) {
-            window.showCenterMessage("YOU WIN!");
-            return;
-        }
-
-        try {
-            List<String> stringBoard = loadBoard(levelsPath, currentLevel);
-            board = new Board(
-                    stringBoard,
-                    player,
-                    cli.message,
-                    (attacker, defender) -> window.showFightClouds(
-                            List.of(attacker.getPosition(), defender.getPosition())));
-
-            System.out.println("Loaded level: " + currentLevel);
-            System.out.println("Width: " + board.getBoardWidth());
-            System.out.println("Height: " + board.getBoardHeight());
-            System.out.println("Tiles: " + board.getTiles().size());
-
-            window.showGame(board);
-            window.setStatusMessage("");
-        } catch (IOException ex) {
-            window.showCenterMessage("Failed to load level " + currentLevel + ".");
         }
     }
 }

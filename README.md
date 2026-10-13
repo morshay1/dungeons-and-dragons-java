@@ -4,7 +4,7 @@
 
 ## Introduction
 
-The project focuses on applying core software engineering principles such as inheritance, polymorphism, abstraction, encapsulation, design patterns such as the Observer and Visitor patterns, and clean class design. It also includes a graphical user interface (GUI) built using Java Swing.
+The project focuses on applying core software engineering principles such as inheritance, polymorphism, abstraction, encapsulation, design patterns such as the Observer and Visitor patterns, and clean class design. 
 
 ## Gameplay
 
@@ -44,7 +44,33 @@ git clone https://github.com/morshay1/dungeons-and-dragons.git
 
 Open the project in your preferred Java IDE and run the `Main` class.
 
+---
+
+## Learning Goals
+
+This project was created to practice and demonstrate:
+
+- Java programming
+- Object-Oriented Programming
+- Design Patterns (Visitor Pattern, Observer Pattern)
+- Software architecture and design
+- Clean code practices
+- Large multi-class project organization
+
+---
+
+## Future Improvements
+
+Possible future extensions for the project:
+
+- Add UI
+- Multiplayer support
+- Network/server-based gameplay
+- Save/load game functionality
+- Concurrency and multithreading optimizations for game systems
+
+---
+
 ## Contribution
 
 This project was developed by Mor Shay.  
-Illustrations were drawn by Yaal Hans Shapira.

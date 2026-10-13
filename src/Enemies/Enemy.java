@@ -3,7 +3,6 @@ package enemies;
 import players.Player;
 import tiles.Unit;
 import tiles.Position;
-import messages.CombatCallback;
 import messages.DeathCallback;
 import messages.MessageCallback;
 
@@ -15,9 +14,9 @@ public abstract class Enemy extends Unit {
         this.experienceValue = experienceValue;
     }
 
-    public void initialize(Position position, MessageCallback messageCallback, CombatCallback combatCallback) {
+    public void initialize(Position position, MessageCallback messageCallback) {
         DeathCallback deathCallback = () -> System.out.println(getName() + " died. Game over.");
-        super.initialize(position, messageCallback, deathCallback, combatCallback);
+        super.initialize(position, messageCallback, deathCallback);
     }
 
     public abstract Position onGameTick(Player player);

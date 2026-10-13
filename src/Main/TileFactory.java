@@ -17,7 +17,6 @@ import tiles.Position;
 import tiles.Empty;
 import tiles.Wall;
 import messages.MessageCallback;
-import messages.CombatCallback;
 
 public class TileFactory {
     private List<Supplier<Player>> playersList;
@@ -62,17 +61,15 @@ public class TileFactory {
         return playersList.stream().map(Supplier::get).collect(Collectors.toList());
     }
 
-    public Player producePlayer(int index, Position position, MessageCallback messageCallback,
-            CombatCallback combatCallback) {
+    public Player producePlayer(int index, Position position, MessageCallback messageCallback) {
         Player selectedPlayer = playersList.get(index).get();
-        selectedPlayer.initialize(position, messageCallback, combatCallback);
+        selectedPlayer.initialize(position, messageCallback);
         return selectedPlayer;
     }
 
-    public Enemy produceEnemy(char tile, Position position, MessageCallback messageCallback,
-            CombatCallback combatCallback) {
+    public Enemy produceEnemy(char tile, Position position, MessageCallback messageCallback) {
         Enemy selectedEnemy = enemiesMap.get(tile).get();
-        selectedEnemy.initialize(position, messageCallback, combatCallback);
+        selectedEnemy.initialize(position, messageCallback);
         return selectedEnemy;
     }
 
